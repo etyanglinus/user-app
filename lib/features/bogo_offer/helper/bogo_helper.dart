@@ -38,7 +38,7 @@ class BogoHelper {
 
   /// The store's distance, written out for display.
   ///
-  /// 6amMart's store payload now carries a ready-made `distance_label` of its own,
+  /// The API's store payload now carries a ready-made `distance_label` of its own,
   /// already in the platform's configured unit — so it is used as sent, and the
   /// local formatting below is only the fallback for a backend without one.
   static String? distanceLabel(Store? store) {

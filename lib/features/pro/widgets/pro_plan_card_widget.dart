@@ -41,7 +41,7 @@ class ProPlanCardWidget extends StatelessWidget {
                     ),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
                     Text(
-                      model?.proBrand ?? 'sixammart_pro'.tr,
+                      model?.proBrand ?? 'fasta_pro'.tr,
                       style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                     ),
                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),

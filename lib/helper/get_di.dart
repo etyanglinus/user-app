@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries/helper/legacy_prefs_migration.dart';
 import 'package:fasta_deliveries/features/service_module/booking_details/controllers/service_journey_controller.dart';
 import 'package:fasta_deliveries/helper/ml_events.dart';
 import 'package:fasta_deliveries/helper/address_helper.dart';
@@ -346,6 +347,7 @@ import 'package:fasta_deliveries/features/service_module/service_category/contro
 Future<Map<String, Map<String, String>>> init() async {
   /// Core
   final sharedPreferences = await SharedPreferences.getInstance();
+  await migrateLegacyPreferenceKeys(sharedPreferences);
   Get.lazyPut(() => sharedPreferences);
   Get.lazyPut(() => ApiClient(appBaseUrl: AppConstants.baseUrl, sharedPreferences: Get.find()));
   final mlEvents = MlEvents.instance;

@@ -10,7 +10,7 @@
 	</array>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>6ammart-web.6amtech.com</string>
+		<string>applinks:web.fastadeliveries.co.ke</string>
 	</array>
 </dict>
 </plist>

@@ -71,7 +71,7 @@ void main() {
       expect(user, isNull, reason: 'this is what produced "admin deleted" / "admin not found"');
 
       // the fix stands in the business identity for an admin conversation
-      const String businessName = '6amMart';
+      const String businessName = 'Fasta Deliveries';
       if (user == null && type == 'admin') {
         user = User(id: 0, fName: businessName, lName: '', imageFullUrl: null);
       }

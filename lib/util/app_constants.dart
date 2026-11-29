@@ -548,50 +548,50 @@ class AppConstants {
   static const String savedRoute = 'savedRoute';
   static const String renewBottomSheetShown =
       'fasta_deliveries_renew_bottomsheet_shown';
-  static const String theme = '6ammart_theme';
-  static const String token = '6ammart_token';
-  static const String countryCode = '6ammart_country_code';
-  static const String languageCode = '6ammart_language_code';
+  static const String theme = 'fasta_theme';
+  static const String token = 'fasta_token';
+  static const String countryCode = 'fasta_country_code';
+  static const String languageCode = 'fasta_language_code';
   static const String cacheCountryCode = 'cache_country_code';
   static const String cacheLanguageCode = 'cache_language_code';
-  static const String cartList = '6ammart_cart_list';
-  static const String userPassword = '6ammart_user_password';
-  static const String userAddress = '6ammart_user_address';
-  static const String userNumber = '6ammart_user_number';
-  static const String userCountryCode = '6ammart_user_country_code';
-  static const String otpUserNumber = '6ammart_otp_user_number';
-  static const String otpUserCountryCode = '6ammart_otp_user_country_code';
-  static const String notification = '6ammart_notification';
+  static const String cartList = 'fasta_cart_list';
+  static const String userPassword = 'fasta_user_password';
+  static const String userAddress = 'fasta_user_address';
+  static const String userNumber = 'fasta_user_number';
+  static const String userCountryCode = 'fasta_user_country_code';
+  static const String otpUserNumber = 'fasta_otp_user_number';
+  static const String otpUserCountryCode = 'fasta_otp_user_country_code';
+  static const String notification = 'fasta_notification';
   static const String notificationIdList = 'notification_id_list';
-  static const String searchHistory = '6ammart_search_history';
-  static const String intro = '6ammart_intro';
-  static const String notificationCount = '6ammart_notification_count';
-  static const String dmTipIndex = '6ammart_dm_tip_index';
-  static const String earnPoint = '6ammart_earn_point';
-  static const String acceptCookies = '6ammart_accept_cookies';
-  static const String suggestedLocation = '6ammart_suggested_location';
-  static const String walletAccessToken = '6ammart_wallet_access_token';
-  static const String guestId = '6ammart_guest_id';
-  static const String guestNumber = '6ammart_guest_number';
-  static const String referBottomSheet = '6ammart_reffer_bottomsheet_show';
+  static const String searchHistory = 'fasta_search_history';
+  static const String intro = 'fasta_intro';
+  static const String notificationCount = 'fasta_notification_count';
+  static const String dmTipIndex = 'fasta_dm_tip_index';
+  static const String earnPoint = 'fasta_earn_point';
+  static const String acceptCookies = 'fasta_accept_cookies';
+  static const String suggestedLocation = 'fasta_suggested_location';
+  static const String walletAccessToken = 'fasta_wallet_access_token';
+  static const String guestId = 'fasta_guest_id';
+  static const String guestNumber = 'fasta_guest_number';
+  static const String referBottomSheet = 'fasta_reffer_bottomsheet_show';
   static const String paymentIncompleteBottomSheet =
-      '6ammart_payment_incomplete_bottomsheet';
-  static const String dmRegisterSuccess = '6ammart_dm_registration_success';
-  static const String isRestaurantRegister = '6ammart_store_registration';
-  static const String suggestLogin = '6ammart_login_suggestion';
+      'fasta_payment_incomplete_bottomsheet';
+  static const String dmRegisterSuccess = 'fasta_dm_registration_success';
+  static const String isRestaurantRegister = 'fasta_store_registration';
+  static const String suggestLogin = 'fasta_login_suggestion';
 
   ///taxi
-  static const String taxiSearchHistory = '6ammart_taxi_search_history';
+  static const String taxiSearchHistory = 'fasta_taxi_search_history';
   static const String taxiSearchAddressHistory =
-      '6ammart_taxi_search_address_history';
+      'fasta_taxi_search_address_history';
 
   ///parcel
-  static const String parcelRecentAddresses = '6ammart_parcel_recent_addresses';
+  static const String parcelRecentAddresses = 'fasta_parcel_recent_addresses';
   static const int parcelRecentAddressesMax = 10;
 
   ///recent delivery addresses (saved on successful checkout order)
   static const String recentDeliveryAddresses =
-      '6ammart_recent_delivery_addresses';
+      'fasta_recent_delivery_addresses';
   static const int recentDeliveryAddressesMax = 10;
 
   static const String prescriptionMediaLibrary = 'prescription_media_library';
@@ -613,7 +613,7 @@ class AppConstants {
 
   ///Ride Share
   static const String rideSearchAddressHistory =
-      '6ammart_ride_search_address_history';
+      'fasta_ride_search_address_history';
   static const String paymentType = 'paymentType';
   static const String paymentMethod = 'payment_method';
 

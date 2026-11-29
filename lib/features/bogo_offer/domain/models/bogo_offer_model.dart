@@ -230,7 +230,7 @@ class BogoBundleModel {
   });
 
   factory BogoBundleModel.fromJson(Map<String, dynamic> json) {
-    // The API names this node `store` in 6amMart; `restaurant` is accepted as a
+    // The API names this node `store`; `restaurant` is accepted as a
     // fallback so a shared backend response parses either way.
     final dynamic storeJson = json['store'] ?? json['restaurant'];
     final Store? store = storeJson != null ? Store.fromJson(storeJson) : null;
