@@ -234,7 +234,7 @@ void main() {
   });
 
   group('GET /api/v1/items/item-or-store-search  (search suggestions)', () {
-    // Captured live from 6ammart-dev (moduleId 4). The item list is under `data`;
+    // Captured live from the staging API (moduleId 4). The item list is under `data`;
     // `stores` kept its name. Both lists sit in the same body, which is why the store
     // list must never fall back to `data`.
     const String enveloped = """

@@ -84,12 +84,19 @@
 
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
 
+            <!-- Android App Links: these storefront pages open in the app. Verified against
+                 https://web.fastadeliveries.co.ke/.well-known/assetlinks.json (web repo). -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" android:host="6ammart-test-react.6amdev.xyz" />
                 <data android:scheme="https" />
+                <data android:host="web.fastadeliveries.co.ke" />
+                <data android:path="/" />
+                <data android:pathPrefix="/product/" />
+                <data android:pathPrefix="/store/" />
+                <data android:pathPrefix="/item-details" />
+                <data android:pathPrefix="/refer-and-earn" />
             </intent-filter>
 
         </activity>

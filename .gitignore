@@ -40,7 +40,7 @@ get_changed_files.sh
 changed_files.zip
 script.dart
 android/.kotlin/
-6ammart_user_build_app.sh
+fasta_user_build_app.sh
 rental_module.zip
 .claude
 .vscode
@@ -62,3 +62,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# CMake/NDK build cache (machine-specific paths)
+android/app/.cxx/
