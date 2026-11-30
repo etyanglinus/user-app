@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:fasta_deliveries/common/models/config_model.dart';
 import 'package:fasta_deliveries/common/models/response_model.dart';
 import 'package:fasta_deliveries/common/widgets/custom_snackbar.dart';
+import 'package:fasta_deliveries/common/widgets/biometric_login_button.dart';
+import 'package:fasta_deliveries/helper/biometric_login_helper.dart';
 import 'package:fasta_deliveries/features/auth/controllers/auth_controller.dart';
 import 'package:fasta_deliveries/features/auth/domain/enum/centralize_login_enum.dart';
 import 'package:fasta_deliveries/features/auth/screens/new_user_setup_screen.dart';
@@ -126,9 +128,19 @@ class _SignInNewViewState extends State<SignInNewView> {
       }
       _prevOtpViewEnable = authController.isOtpViewEnable;
 
+      CentralizeLoginSetup setup = Get.find<SplashController>().configModel!.centralizeLoginSetup!;
+      CentralizeLoginType preferred = CentralizeLoginHelper.getPreferredLoginMethod(setup, authController.isOtpViewEnable).type;
+      bool passwordLogin = !kIsWeb && !authController.isOtpViewEnable && const [
+        CentralizeLoginType.manual, CentralizeLoginType.manualAndSocial,
+        CentralizeLoginType.manualAndOtp, CentralizeLoginType.manualAndSocialAndOtp,
+      ].contains(preferred);
+
       return Form(
         key: _formKeyLogin,
-        child: activeCentralizeLogin(Get.find<SplashController>().configModel!.centralizeLoginSetup!, authController),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          activeCentralizeLogin(setup, authController),
+          if (passwordLogin) BiometricLoginButton(onCredentials: _biometricLogin),
+        ]),
       );
     });
   }
@@ -277,6 +289,13 @@ class _SignInNewViewState extends State<SignInNewView> {
                 Get.toNamed(RouteHelper.getNewUserSetupScreen(name: '', loginType: loginType.name, phone: numberWithCountryCode, email: '', backFromThis: widget.backFromThis));
               }
             } else {
+              if (!kIsWeb) {
+                await BiometricLoginHelper.offerAfterLogin(BiometricCredentials(
+                  identifier: isPhone != "" ? isPhone : phone, password: password,
+                  fieldType: isPhone != "" ? VerificationTypeEnum.phone.name : VerificationTypeEnum.email.name,
+                  countryDialCode: authController.countryDialCode,
+                ));
+              }
               _processSuccessSetup(authController, phone, isPhone, password, status);
             }
           } else {
@@ -286,6 +305,31 @@ class _SignInNewViewState extends State<SignInNewView> {
       }
 
     }
+  }
+
+  /// Sign in with details unlocked by fingerprint / Face ID, through the same login as the form.
+  Future<void> _biometricLogin(BiometricCredentials credentials) async {
+    AuthController authController = Get.find<AuthController>();
+    ResponseModel status = await authController.login(
+      emailOrPhone: credentials.identifier, password: credentials.password,
+      loginType: CentralizeLoginType.manual.name, fieldType: credentials.fieldType,
+      alreadyInApp: widget.backFromThis,
+    );
+    if (!status.isSuccess) {
+      // 401 = the password no longer matches (changed or reset): stop offering the stored one.
+      if (status.statusCode == 401) {
+        await BiometricLoginHelper.disable();
+        showCustomSnackBar('biometric_password_changed'.tr);
+      } else {
+        showCustomSnackBar(status.message);
+      }
+      return;
+    }
+    if (status.authResponseModel != null && !status.authResponseModel!.isPersonalInfo!) {
+      Get.toNamed(RouteHelper.getNewUserSetupScreen(name: '', loginType: CentralizeLoginType.manual.name, phone: credentials.identifier, email: '', backFromThis: widget.backFromThis));
+      return;
+    }
+    _processSuccessSetup(authController, credentials.identifier, credentials.identifier, credentials.password, status);
   }
 
   Future<void> _processSuccessSetup(AuthController authController, String phone, String email, String password, ResponseModel status) async {

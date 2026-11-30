@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries/api/api_error_message.dart';
 import 'package:get/get.dart';
 import 'package:fasta_deliveries/common/models/response_model.dart';
 import 'package:fasta_deliveries/features/auth/domain/models/auth_response_model.dart';
@@ -23,7 +24,7 @@ class AuthService implements AuthServiceInterface{
       await _updateHeaderFunctionality(authResponse, alreadyInApp: false);
       return ResponseModel(true, authResponse.token??'', authResponseModel: authResponse);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -35,7 +36,7 @@ class AuthService implements AuthServiceInterface{
       await _updateHeaderFunctionality(authResponse, alreadyInApp: alreadyInApp);
       return ResponseModel(true, authResponse.token??'', authResponseModel: authResponse);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -55,7 +56,7 @@ class AuthService implements AuthServiceInterface{
       await _updateHeaderFunctionality(authResponse, alreadyInApp: alreadyInApp);
       return ResponseModel(true, authResponse.token??'', authResponseModel: authResponse);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -72,7 +73,7 @@ class AuthService implements AuthServiceInterface{
       await _updateHeaderFunctionality(authResponse);
       return ResponseModel(true, authResponse.token??'', authResponseModel: authResponse);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -84,7 +85,7 @@ class AuthService implements AuthServiceInterface{
       await _updateHeaderFunctionality(authResponse, alreadyInApp: alreadyInApp);
       return ResponseModel(true, authResponse.token??'', authResponseModel: authResponse);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
