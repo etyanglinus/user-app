@@ -3061,5 +3061,17 @@
   "couldnt_reach_server": "We couldn't reach Fasta right now. We'll keep trying.",
   "your_ride": "Your ride",
   "keep_my_ride": "Keep my ride",
-  "book_service": "Book service"
+  "book_service": "Book service",
+  "biometric_unlock_reason": "Confirm it's you to sign in",
+  "biometric_enable_reason": "Confirm it's you to turn on quick sign-in",
+  "biometric_offer_title": "Sign in with your fingerprint next time?",
+  "biometric_offer_title_face": "Sign in with Face ID next time?",
+  "biometric_offer_body": "Your sign-in details stay encrypted on this phone. You can turn this off at any time from the sign-in screen.",
+  "turn_on": "Turn on",
+  "sign_in_with_fingerprint": "Sign in with fingerprint",
+  "sign_in_with_face_id": "Sign in with Face ID",
+  "turn_off_biometric_sign_in": "Turn off quick sign-in",
+  "biometric_password_changed": "Your password has changed. Sign in with your password to turn quick sign-in on again.",
+  "too_many_attempts_try_later": "Too many attempts. Please wait a minute and try again.",
+  "connection_problem_try_again": "We couldn't reach Fasta. Check your connection and try again."
 }

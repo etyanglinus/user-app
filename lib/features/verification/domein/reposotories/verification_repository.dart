@@ -1,3 +1,4 @@
+import 'package:fasta_deliveries/api/api_error_message.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fasta_deliveries/common/models/response_model.dart';
@@ -23,7 +24,7 @@ class VerificationRepository implements VerificationRepositoryInterface{
     if (response.statusCode == 200) {
       return ResponseModel(true, response.body["message"]);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -37,7 +38,7 @@ class VerificationRepository implements VerificationRepositoryInterface{
     if (response.statusCode == 200) {
       return ResponseModel(true, response.body["message"]);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -63,7 +64,7 @@ class VerificationRepository implements VerificationRepositoryInterface{
       AuthResponseModel authResponse = AuthResponseModel.fromJson(response.body);
       return ResponseModel(true, response.body["message"], authResponseModel: authResponse);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -80,7 +81,7 @@ class VerificationRepository implements VerificationRepositoryInterface{
     if (response.statusCode == 200) {
       return ResponseModel(true, response.body["message"]);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
@@ -91,7 +92,7 @@ class VerificationRepository implements VerificationRepositoryInterface{
     if (response.statusCode == 200) {
       return ResponseModel(true, response.body["message"]);
     } else {
-      return ResponseModel(false, response.statusText);
+      return ResponseModel(false, response.errorMessage, statusCode: response.statusCode);
     }
   }
 
